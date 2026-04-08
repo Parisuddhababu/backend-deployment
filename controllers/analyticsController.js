@@ -3,7 +3,7 @@ const Customer = require('../models/Customer');
 
 exports.getTotalRevenue = async (req, res) => {
   try {
-
+ 
     const revenue = await Order.aggregate([
       {
         $match: { status: "completed" }
@@ -34,7 +34,7 @@ exports.getOrdersPerCustomer = async (req, res) => {
         }
       }
     ]);
-
+ 
     res.json(result);
 
   } catch (error) {
